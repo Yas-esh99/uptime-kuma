@@ -58,6 +58,7 @@ export default {
             show: true,
             settings: {},
             settingsLoaded: false,
+            scrollAnchorTop: 0,
         };
     },
 
@@ -130,6 +131,7 @@ export default {
     mounted() {
         this.loadSettings();
         this.loadGeneralPage();
+        this.preserveSettingsViewport();
     },
 
     methods: {
@@ -142,6 +144,14 @@ export default {
             if (!this.currentPage && !this.$root.isMobile) {
                 this.$router.push("/settings/general");
             }
+        },
+
+        /**
+         * Record current vertical viewport offset when entering settings
+         * @returns {void}
+         */
+        preserveSettingsViewport() {
+            this.scrollAnchorTop = window.scrollY || 0;
         },
 
         /**
@@ -251,6 +261,8 @@ export default {
 .shadow-box-settings {
     padding: 20px;
     min-height: calc(100vh - 155px);
+    position: relative;
+    overscroll-behavior-y: contain;
 }
 
 footer {

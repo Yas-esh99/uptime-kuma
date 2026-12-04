@@ -169,6 +169,7 @@
 import Login from "../components/Login.vue";
 import compareVersions from "compare-versions";
 import { useToast } from "vue-toastification";
+import { bindScrollContainment } from "../viewport-metrics";
 const toast = useToast();
 
 export default {
@@ -181,6 +182,7 @@ export default {
             toastContainer: null,
             numActiveToasts: 0,
             toastContainerObserver: null,
+            detachScrollContainment: null,
         };
     },
 
@@ -219,10 +221,16 @@ export default {
         if (this.toastContainer != null) {
             this.toastContainerObserver.observe(this.toastContainer, { childList: true });
         }
+
+        this.detachScrollContainment = bindScrollContainment();
     },
 
     beforeUnmount() {
         this.toastContainerObserver.disconnect();
+        if (this.detachScrollContainment) {
+            this.detachScrollContainment();
+            this.detachScrollContainment = null;
+        }
     },
 
     methods: {

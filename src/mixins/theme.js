@@ -29,6 +29,7 @@ export default {
 
         document.body.classList.add(this.theme);
         this.updateThemeColorMeta();
+        this.syncSurfaceMode(this.$route?.fullPath || window.location.pathname);
     },
 
     computed: {
@@ -67,6 +68,7 @@ export default {
     watch: {
         "$route.fullPath"(path) {
             this.path = path;
+            this.syncSurfaceMode(path);
         },
 
         userTheme(to, from) {
@@ -104,6 +106,22 @@ export default {
             } else {
                 document.querySelector("#theme-color").setAttribute("content", "#5cdd8b");
             }
+        },
+
+        /**
+         * Sync root layout surface attribute with the active top-level route segment
+         * @param {string} path Current route path
+         * @returns {void}
+         */
+        syncSurfaceMode(path) {
+            const segment = String(path || "")
+                .split("?")[0]
+                .split("/")
+                .filter(Boolean)[0];
+            const surfaceMap = {
+                settings: "panel",
+            };
+            document.documentElement.dataset.surfaceMode = surfaceMap[segment] || "flow";
         },
     },
 };
