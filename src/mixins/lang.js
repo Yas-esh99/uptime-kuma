@@ -28,40 +28,12 @@ export default {
          * @returns {Promise<void>}
          */
         async changeLang(lang) {
-            const aliasMap = {
-                ge: "ka",
-            };
-            const candidates = [
-                lang,
-                aliasMap[lang],
-                typeof lang === "string" ? lang.replace(/-/g, "_") : null,
-                typeof lang === "string" ? lang.replace(/_/g, "-") : null,
-                typeof lang === "string" ? lang.split(/[-_]/)[0] : null,
-                "en",
-            ].filter(Boolean);
-
-            let loader = null;
-            let resolvedLang = lang;
-            for (const candidate of candidates) {
-                const candidateLoader = langModules[`../lang/${candidate}.json`];
-                if (typeof candidateLoader === "function") {
-                    loader = candidateLoader;
-                    resolvedLang = candidate === "en" && lang !== "en" ? "en" : lang;
-                    break;
-                }
-            }
-
-            if (loader) {
-                let message = (await loader()).default;
-                this.$i18n.setLocaleMessage(resolvedLang, message);
-            } else {
-                resolvedLang = "en";
-            }
-
-            this.$i18n.locale = resolvedLang;
-            localStorage.locale = resolvedLang;
+            let message = (await langModules["../lang/" + lang + ".json"]()).default;
+            this.$i18n.setLocaleMessage(lang, message);
+            this.$i18n.locale = lang;
+            localStorage.locale = lang;
             setPageLocale();
-            timeDurationFormatter.updateLocale(resolvedLang);
+            timeDurationFormatter.updateLocale(lang);
         },
     },
 };

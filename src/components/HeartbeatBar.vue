@@ -42,7 +42,6 @@
 import { claimHeartbeatHistory, releaseHeartbeatHistory, shouldRequestHistory } from "../heartbeat-history";
 import dayjs from "dayjs";
 import { DOWN, UP, PENDING, MAINTENANCE } from "../util.ts";
-import { syncMobileMetricStack } from "../viewport-metrics";
 import Tooltip from "./Tooltip.vue";
 
 export default {
@@ -330,23 +329,12 @@ export default {
         hoveredBeatIndex() {
             this.drawCanvas();
         },
-
-        "$root.isMobile"(isMobile) {
-            if (this.size === "big") {
-                this.$nextTick(() => {
-                    syncMobileMetricStack(this.$el, isMobile);
-                });
-            }
-        },
     },
     unmounted() {
         window.removeEventListener("resize", this.resize);
         // Clean up tooltip timeout
         if (this.tooltipTimeoutId) {
             clearTimeout(this.tooltipTimeoutId);
-        }
-        if (this.size === "big") {
-            syncMobileMetricStack(this.$el, false);
         }
     },
     beforeMount() {
@@ -383,9 +371,6 @@ export default {
         // Initial canvas draw
         this.$nextTick(() => {
             this.drawCanvas();
-            if (this.size === "big") {
-                syncMobileMetricStack(this.$el, this.$root.isMobile);
-            }
         });
 
         this.requestHistory();

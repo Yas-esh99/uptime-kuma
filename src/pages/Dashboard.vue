@@ -21,7 +21,6 @@
 
 <script>
 import MonitorList from "../components/MonitorList.vue";
-import { measureContainerDensity } from "../viewport-metrics";
 
 export default {
     components: {
@@ -30,12 +29,10 @@ export default {
     data() {
         return {
             height: 0,
-            containerDensity: 0,
         };
     },
     mounted() {
         this.height = this.$refs.container.offsetHeight;
-        this.containerDensity = measureContainerDensity(this.$refs.container);
     },
 };
 </script>

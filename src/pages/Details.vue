@@ -925,16 +925,6 @@ export default {
     .badge {
         margin-top: 14px;
     }
-
-    .functions {
-        position: relative;
-        z-index: 2;
-    }
-
-    .stats {
-        position: relative;
-        z-index: 1;
-    }
 }
 
 @media (max-width: 550px) {

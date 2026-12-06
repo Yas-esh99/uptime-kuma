@@ -26,19 +26,3 @@ html[lang="fa"] {
 ul.multiselect__content {
     padding-left: 0 !important;
 }
-
-html[data-surface-mode="panel"],
-html[data-surface-mode="panel"] body {
-    height: 100%;
-    max-height: 100vh;
-    overflow: hidden;
-    overscroll-behavior: none;
-    touch-action: none;
-}
-
-html[data-surface-mode="panel"] main {
-    height: calc(100vh - 96px);
-    max-height: calc(100vh - 96px);
-    overflow: hidden;
-}
-

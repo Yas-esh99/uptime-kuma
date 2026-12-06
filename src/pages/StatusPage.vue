@@ -748,6 +748,8 @@ export default {
         logoURL() {
             if (this.imgDataUrl.startsWith("data:")) {
                 return this.imgDataUrl;
+            } else if (!this.imgDataUrl || this.imgDataUrl === "/icon.svg") {
+                return this.baseURL + "/assets/aistudio/Gemini_Generated_Image_4kj6ke4kj6ke4kj6_9f6b12f9.png";
             } else {
                 return this.baseURL + this.imgDataUrl;
             }
@@ -1692,6 +1694,10 @@ footer {
 
 .logo {
     transition: all $easing-in 0.2s;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
 
     &.edit-mode {
         cursor: pointer;
@@ -1810,13 +1816,6 @@ footer {
 
     .incident-list-box {
         padding: 0;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-    .shadow-box,
-    .overall-status {
-        box-sizing: border-box;
     }
 }
 </style>

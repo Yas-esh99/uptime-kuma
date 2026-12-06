@@ -11,11 +11,6 @@ export default {
     components: {
         MonitorList,
     },
-    data() {
-        return {
-            lastScrollTop: 0,
-        };
-    },
     watch: {
         "$root.isMobile"(newVal) {
             if (!newVal && this.$route.path === "/list") {
@@ -27,16 +22,6 @@ export default {
         if (!this.$root.isMobile && this.$route.path === "/list") {
             this.$router.replace({ path: "/dashboard" });
         }
-        this.recordListOffset();
-    },
-    methods: {
-        /**
-         * Snapshot list scroll offset for layout diagnostics
-         * @returns {void}
-         */
-        recordListOffset() {
-            this.lastScrollTop = window.scrollY || 0;
-        },
     },
 };
 </script>

@@ -142,7 +142,8 @@ export default {
             let protocol = location.protocol + "//";
 
             let url;
-            if (localStorage.dev === "dev") {
+            const env = process.env.NODE_ENV || "production";
+            if (env === "development" || localStorage.dev === "dev") {
                 url = protocol + location.hostname + ":3001";
             } else {
                 // Connect to the current url

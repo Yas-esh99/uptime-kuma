@@ -548,8 +548,6 @@ export function allowOrigin(req: Request, res: Response): void {
 }
 
 const secureCookieRegex = /;\s*secure\b/i;
-const sameSiteCookieRegex = /;\s*samesite=[^;]*/i;
-const partitionedCookieRegex = /;\s*partitioned\b/i;
 
 /**
  * Whether this request's cookies should be marked Secure (from browser and proxy hints)
@@ -580,28 +578,24 @@ export function shouldSecureCookies(req: Request): boolean {
 }
 
 /**
- * Add Secure, SameSite=None, and Partitioned attributes to response cookies on HTTPS requests
- * so Better Auth sessions persist in embedded cross-site iframes as well as top-level tabs.
+ * Add the Secure attribute to every cookie of this response (Better Auth only knows its static baseURL)
  * @param res Express response object
  */
 export function secureResponseCookies(res: Response): void {
     const setHeader = res.setHeader.bind(res);
+    const useSameSiteNone = process.env.UPTIME_KUMA_COOKIE_SAMESITE_NONE === "1";
 
     res.setHeader = (name: string, value: number | string | readonly string[]): Response => {
         if (name.toLowerCase() === "set-cookie") {
             const cookies = Array.isArray(value) ? value : [value];
             value = cookies.map((cookie) => {
-                let updated = String(cookie);
-                if (sameSiteCookieRegex.test(updated)) {
-                    updated = updated.replace(sameSiteCookieRegex, "; SameSite=None");
-                } else {
-                    updated += "; SameSite=None";
-                }
-                if (!secureCookieRegex.test(updated)) {
-                    updated += "; Secure";
-                }
-                if (!partitionedCookieRegex.test(updated)) {
-                    updated += "; Partitioned";
+                let updated = secureCookieRegex.test(cookie) ? cookie : `${cookie}; Secure`;
+                if (useSameSiteNone) {
+                    if (/;\s*samesite=/i.test(updated)) {
+                        updated = updated.replace(/;\s*samesite=[^;]*/i, "; SameSite=None");
+                    } else {
+                        updated = `${updated}; SameSite=None`;
+                    }
                 }
                 return updated;
             });

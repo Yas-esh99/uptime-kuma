@@ -26,7 +26,6 @@
 
 <script>
 import { Modal } from "bootstrap";
-import { syncTabletDeckGeometry } from "../viewport-metrics";
 
 export default {
     props: {
@@ -54,17 +53,9 @@ export default {
     emits: ["yes", "no"],
     data: () => ({
         modal: null,
-        releaseDeckSync: null,
     }),
     mounted() {
         this.modal = new Modal(this.$refs.modal);
-        this.releaseDeckSync = syncTabletDeckGeometry(this.$el);
-    },
-    beforeUnmount() {
-        if (this.releaseDeckSync) {
-            this.releaseDeckSync();
-            this.releaseDeckSync = null;
-        }
     },
     methods: {
         /**

@@ -2,7 +2,11 @@
     <div v-if="show" class="form-container">
         <form @submit.prevent="submit">
             <div>
-                <object width="64" height="64" data="/icon.svg" />
+                <img
+                    class="setup-logo"
+                    src="/assets/aistudio/Gemini_Generated_Image_4kj6ke4kj6ke4kj6_9f6b12f9.png"
+                    alt="Uptime Kuma"
+                />
                 <div style="font-size: 28px; font-weight: bold; margin-top: 5px">Uptime Kuma</div>
             </div>
 
@@ -312,6 +316,17 @@ export default {
 
 .short {
     width: 300px;
+}
+
+.setup-logo {
+    display: block;
+    margin: 0 auto 10px;
+    width: 84px;
+    height: 84px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
 }
 
 form {

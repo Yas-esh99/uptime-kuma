@@ -100,24 +100,4 @@ export default {
 .badge {
     min-width: 62px;
 }
-
-.mobile .url + div {
-    position: relative;
-    z-index: 4;
-    margin-top: var(--uk-action-offset, 0);
-    margin-bottom: var(--uk-stack-offset, 0);
-}
-
-.mobile .url ~ .shadow-box {
-    position: relative;
-    margin-top: var(--uk-stack-offset, 0);
-    max-height: var(--uk-deck-cap, none);
-    overflow: visible;
-}
-
-.mobile .url ~ .stats .row > div {
-    margin-top: var(--uk-metric-squeeze, 0) !important;
-    margin-bottom: var(--uk-metric-squeeze, 0) !important;
-    line-height: 0.78;
-}
 </style>

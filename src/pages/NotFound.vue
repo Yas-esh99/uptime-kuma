@@ -6,7 +6,11 @@
                 to="/"
                 class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none"
             >
-                <object class="bi me-2 ms-4" width="40" height="40" data="/icon.svg" />
+                <img
+                    class="brand-logo me-2 ms-4"
+                    src="/assets/aistudio/Gemini_Generated_Image_4kj6ke4kj6ke4kj6_9f6b12f9.png"
+                    alt="Uptime Kuma"
+                />
                 <span class="fs-4 title">Uptime Kuma</span>
             </router-link>
         </header>
@@ -14,7 +18,11 @@
         <!-- Mobile header -->
         <header v-else class="d-flex flex-wrap justify-content-center pt-2 pb-2 mb-3">
             <router-link to="/dashboard" class="d-flex align-items-center text-dark text-decoration-none">
-                <object class="bi" width="40" height="40" data="/icon.svg" />
+                <img
+                    class="brand-logo"
+                    src="/assets/aistudio/Gemini_Generated_Image_4kj6ke4kj6ke4kj6_9f6b12f9.png"
+                    alt="Uptime Kuma"
+                />
                 <span class="fs-4 title ms-2">Uptime Kuma</span>
             </router-link>
         </header>
@@ -87,6 +95,16 @@ export default {
 .guide {
     max-width: 800px;
     font-size: 14px;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
 }
 
 .title {
