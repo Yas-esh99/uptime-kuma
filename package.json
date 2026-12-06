@@ -22,7 +22,7 @@
         "start-frontend-dev": "cross-env NODE_ENV=development vite --host",
         "start": "node --run start-server",
         "start-server": "node --import=tsx server/server.js",
-        "start-server-dev": "cross-env NODE_ENV=development tsx server/server.js",
+        "start-server-dev": "cross-env NODE_ENV=development UPTIME_KUMA_PORT=3001 tsx server/server.js",
         "start-server-dev:watch": "cross-env NODE_ENV=development tsx --watch server/server.js",
         "build": "vite build",
         "precompile-server": "node extra/precompile-server.js",

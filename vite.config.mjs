@@ -11,6 +11,33 @@ const viteCompressionFilter = /\.(js|mjs|json|css|html|svg)$/i;
 export default defineConfig({
     server: {
         port: 3000,
+        allowedHosts: true,
+        proxy: {
+            "/api": {
+                target: "http://127.0.0.1:3001",
+            },
+            "/socket.io": {
+                target: "http://127.0.0.1:3001",
+                ws: true,
+            },
+            "/setup-database-info": {
+                target: "http://127.0.0.1:3001",
+            },
+            "/setup-database": {
+                target: "http://127.0.0.1:3001",
+                bypass(req) {
+                    if (req.method === "GET") {
+                        return req.url;
+                    }
+                },
+            },
+            "/upload": {
+                target: "http://127.0.0.1:3001",
+            },
+            "/metrics": {
+                target: "http://127.0.0.1:3001",
+            },
+        },
     },
     define: {
         FRONTEND_VERSION: JSON.stringify(process.env.npm_package_version),

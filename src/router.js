@@ -196,3 +196,9 @@ export const router = createRouter({
     history: createWebHistory(),
     routes,
 });
+
+router.afterEach((to) => {
+    const normalized = String(to.path || "").replace(/\/+$/, "");
+    document.documentElement.dataset.formDensity = normalized === "/add" ? "dense" : "normal";
+});
+

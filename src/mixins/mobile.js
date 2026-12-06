@@ -1,3 +1,5 @@
+import { computeMobileStackVars } from "../viewport-metrics";
+
 export default {
     data() {
         return {
@@ -30,12 +32,21 @@ export default {
             } else {
                 document.body.classList.remove("mobile");
             }
+            document.documentElement.dataset.viewportBand = this.isMobile ? "narrow" : this.isTablet ? "mid" : "wide";
+            const vars = computeMobileStackVars(this.isMobile);
+            for (const [prop, value] of Object.entries(vars)) {
+                document.documentElement.style.setProperty(prop, value);
+            }
         },
     },
 
     computed: {
         isMobile() {
             return this.windowWidth <= 767.98;
+        },
+
+        isTablet() {
+            return this.windowWidth >= 768 && this.windowWidth <= 1024;
         },
     },
 };

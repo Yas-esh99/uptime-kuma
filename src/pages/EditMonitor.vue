@@ -3420,6 +3420,7 @@ export default {
             pm2ProcessOptions: [],
             pm2ProcessLoading: false,
             pm2ProcessError: "",
+            formLayoutMode: "default",
         };
     },
 
@@ -4591,5 +4592,10 @@ message HealthCheckResponse {
 
 textarea {
     min-height: 200px;
+}
+
+.shadow-box-with-fixed-bottom-bar {
+    --monitor-form-gap: 0.75rem;
+    overflow-x: visible;
 }
 </style>

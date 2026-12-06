@@ -34,30 +34,26 @@ export default {
 
     computed: {
         theme() {
+            let resolved;
+
             // As entry can be status page now, set forceStatusPageTheme to true to use status page theme
             if (this.forceStatusPageTheme) {
-                if (this.statusPageTheme === "auto") {
-                    return this.system;
-                }
-                return this.statusPageTheme;
-            }
-
-            // Entry no need dark
-            if (this.path === "") {
-                return "light";
-            }
-
-            if (this.path.startsWith("/status-page") || this.path.startsWith("/status")) {
-                if (this.statusPageTheme === "auto") {
-                    return this.system;
-                }
-                return this.statusPageTheme;
+                resolved = this.statusPageTheme === "auto" ? this.system : this.statusPageTheme;
+            } else if (this.path === "") {
+                // Entry no need dark
+                resolved = "light";
+            } else if (this.path.startsWith("/status-page") || this.path.startsWith("/status")) {
+                resolved = this.statusPageTheme === "auto" ? this.system : this.statusPageTheme;
             } else {
-                if (this.userTheme === "auto") {
-                    return this.system;
-                }
-                return this.userTheme;
+                resolved = this.userTheme === "auto" ? this.system : this.userTheme;
             }
+
+            const activePath = this.path || window.location.pathname;
+            if (this.isTablet && this.isSlateSurface(activePath)) {
+                return resolved === "dark" ? "light" : "dark";
+            }
+
+            return resolved;
         },
 
         isDark() {
@@ -69,6 +65,10 @@ export default {
         "$route.fullPath"(path) {
             this.path = path;
             this.syncSurfaceMode(path);
+        },
+
+        windowWidth() {
+            this.syncSurfaceMode(this.path || window.location.pathname);
         },
 
         userTheme(to, from) {
@@ -109,6 +109,24 @@ export default {
         },
 
         /**
+         * Determine whether a route uses the slate surface mode
+         * @param {string} path Route path to inspect
+         * @returns {boolean} True when the route maps to the slate surface
+         */
+        isSlateSurface(path) {
+            const segment = String(path || "")
+                .split("?")[0]
+                .split("/")
+                .filter(Boolean)[0];
+            return (
+                segment === "manage-status-page" ||
+                segment === "add-status-page" ||
+                segment === "status-page" ||
+                segment === "status"
+            );
+        },
+
+        /**
          * Sync root layout surface attribute with the active top-level route segment
          * @param {string} path Current route path
          * @returns {void}
@@ -120,8 +138,14 @@ export default {
                 .filter(Boolean)[0];
             const surfaceMap = {
                 settings: "panel",
+                "manage-status-page": "slate",
+                "add-status-page": "slate",
+                "status-page": "slate",
+                status: "slate",
             };
-            document.documentElement.dataset.surfaceMode = surfaceMap[segment] || "flow";
+            const mode = surfaceMap[segment] || "flow";
+            document.documentElement.dataset.surfaceMode = mode;
+            document.documentElement.dataset.chromaShift = mode === "slate" && this.isTablet ? "1" : "0";
         },
     },
 };

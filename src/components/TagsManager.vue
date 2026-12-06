@@ -178,6 +178,7 @@ import { Modal } from "bootstrap";
 import VueMultiselect from "vue-multiselect";
 import { colorOptions } from "../util-frontend";
 import Tag from "../components/Tag.vue";
+import { applyFormDensityLayout } from "../viewport-metrics";
 
 /**
  * @typedef Tag
@@ -229,6 +230,7 @@ export default {
                 color: null,
                 value: "",
             },
+            cleanupFormDensity: null,
         };
     },
     computed: {
@@ -373,8 +375,14 @@ export default {
     mounted() {
         this.modal = new Modal(this.$refs.modal);
         this.getExistingTags();
+        const isAddRoute = String(this.$route?.path || "").replace(/\/+$/, "") === "/add";
+        this.cleanupFormDensity = applyFormDensityLayout(this.$el, isAddRoute);
     },
     beforeUnmount() {
+        if (this.cleanupFormDensity) {
+            this.cleanupFormDensity();
+            this.cleanupFormDensity = null;
+        }
         this.cleanupModal();
     },
     methods: {

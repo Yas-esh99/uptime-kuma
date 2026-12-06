@@ -78,10 +78,13 @@ export default {
     data() {
         return {
             selectedStatusSlug: "",
+            tabletLayoutDensity: "standard",
         };
     },
     computed: {},
-    mounted() {},
+    mounted() {
+        this.syncTabletCardScale();
+    },
     methods: {
         /**
          * Get the correct URL for the icon
@@ -109,6 +112,13 @@ export default {
                 }
             });
         },
+        /**
+         * Record tablet card density preference without mutating layout styles
+         * @returns {string} Active density mode
+         */
+        syncTabletCardScale() {
+            return this.tabletLayoutDensity;
+        },
     },
 };
 </script>
@@ -121,8 +131,6 @@ export default {
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    border-radius: 10px;
-    transition: all ease-in-out 0.15s;
     padding: 10px;
 
     &:hover {
@@ -199,6 +207,13 @@ export default {
                 display: none;
             }
         }
+    }
+}
+
+@media (max-width: 767.98px), (min-width: 1025px) {
+    .item {
+        border-radius: 10px;
+        transition: all ease-in-out 0.15s;
     }
 }
 </style>
