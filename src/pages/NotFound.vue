@@ -8,7 +8,7 @@
             >
                 <img
                     class="brand-logo me-2 ms-4"
-                    src="/assets/aistudio/Gemini_Generated_Image_4kj6ke4kj6ke4kj6_9f6b12f9.png"
+                    src="/icon.svg"
                     alt="Uptime Kuma"
                 />
                 <span class="fs-4 title">Uptime Kuma</span>
@@ -20,7 +20,7 @@
             <router-link to="/dashboard" class="d-flex align-items-center text-dark text-decoration-none">
                 <img
                     class="brand-logo"
-                    src="/assets/aistudio/Gemini_Generated_Image_4kj6ke4kj6ke4kj6_9f6b12f9.png"
+                    src="/icon.svg"
                     alt="Uptime Kuma"
                 />
                 <span class="fs-4 title ms-2">Uptime Kuma</span>

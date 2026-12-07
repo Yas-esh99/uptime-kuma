@@ -5,7 +5,7 @@
                 <div>
                     <img
                         class="setup-logo"
-                        src="/assets/aistudio/Gemini_Generated_Image_4kj6ke4kj6ke4kj6_9f6b12f9.png"
+                        src="/icon.svg"
                         alt="Uptime Kuma"
                     />
                     <div style="font-size: 28px; font-weight: bold; margin-top: 5px">Uptime Kuma</div>

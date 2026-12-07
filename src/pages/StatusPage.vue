@@ -749,7 +749,7 @@ export default {
             if (this.imgDataUrl.startsWith("data:")) {
                 return this.imgDataUrl;
             } else if (!this.imgDataUrl || this.imgDataUrl === "/icon.svg") {
-                return this.baseURL + "/assets/aistudio/Gemini_Generated_Image_4kj6ke4kj6ke4kj6_9f6b12f9.png";
+                return this.baseURL + "/icon.svg";
             } else {
                 return this.baseURL + this.imgDataUrl;
             }
